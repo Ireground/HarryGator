@@ -254,7 +254,7 @@ void HarryGatorEditor::drawPanel (Graphics& g, Rectangle<float> r, const String&
     {
         g.setColour (cDim);
         g.setFont (uiFont (11.5f, true));
-        g.drawText (title, r.getX() + 12, r.getY() + 9, r.getWidth() - 40, 14, Justification::centredLeft);
+        g.drawText (title, Rectangle<float> ((float) (r.getX() + 12), (float) (r.getY() + 9), (float) (r.getWidth() - 40), (float) (14)), Justification::centredLeft);
         g.setColour (dot);
         g.fillEllipse (r.getRight() - 19, r.getY() + 12, 7, 7);
     }
@@ -287,10 +287,10 @@ void HarryGatorEditor::drawSlider (Graphics& g, int i) const
     const bool isHover = hover.kind == Slider && hover.index == i;
     g.setFont (uiFont (11.5f, true));
     g.setColour (isActive || isHover ? cText : cDim);
-    g.drawText (d.label, r.getX(), r.getY(), r.getWidth() * 0.6f, 15, Justification::centredLeft);
+    g.drawText (d.label, Rectangle<float> ((float) (r.getX()), (float) (r.getY()), (float) (r.getWidth() * 0.6f), (float) (15)), Justification::centredLeft);
     g.setFont (uiFont (12.5f, true));
     g.setColour (isActive ? d.colour : cText);
-    g.drawText (formatValue (i, v), r.getX() + r.getWidth() * 0.35f, r.getY(), r.getWidth() * 0.65f, 15, Justification::centredRight);
+    g.drawText (formatValue (i, v), Rectangle<float> ((float) (r.getX() + r.getWidth() * 0.35f), (float) (r.getY()), (float) (r.getWidth() * 0.65f), (float) (15)), Justification::centredRight);
 
     const float t = (v - d.lo) / (d.hi - d.lo), t0 = (d.origin - d.lo) / (d.hi - d.lo);
     g.setColour (cFaint);
@@ -452,12 +452,12 @@ void HarryGatorEditor::paint (Graphics& g)
         g.setFont (uiFont (27.0f, true));
         const float aw = GlyphArrangement::getStringWidth (uiFont (27.0f, true), "Harry");
         g.setColour (cText);
-        g.drawText ("Harry", tx, pTitle.getY() + 10, 120, 30, Justification::centredLeft);
+        g.drawText ("Harry", Rectangle<float> ((float) (tx), (float) (pTitle.getY() + 10), (float) (120), (float) (30)), Justification::centredLeft);
         g.setColour (cGreen);
-        g.drawText ("Gator", tx + aw, pTitle.getY() + 10, 120, 30, Justification::centredLeft);
+        g.drawText ("Gator", Rectangle<float> ((float) (tx + aw), (float) (pTitle.getY() + 10), (float) (120), (float) (30)), Justification::centredLeft);
         g.setFont (uiFont (11.0f, true));
         g.setColour (cDim);
-        g.drawText ("STEP GATE + STUTTER", tx + 1, pTitle.getY() + 38, 200, 14, Justification::centredLeft);
+        g.drawText ("STEP GATE + STUTTER", Rectangle<float> ((float) (tx + 1), (float) (pTitle.getY() + 38), (float) (200), (float) (14)), Justification::centredLeft);
 
         String st; Colour stc;
         const int state = proc.displayState.load();
@@ -477,7 +477,7 @@ void HarryGatorEditor::paint (Graphics& g)
         drawPill (g, bRun, {}, runFill, {}, 12.0f, run ? Colour() : cEdge);
         g.setColour (run ? cPanel : cBlue);
         g.setFont (uiFont (13.0f, true));
-        g.drawText ("RUN", bRun.getX() + 14, bRun.getY(), 36, bRun.getHeight(), Justification::centredLeft);
+        g.drawText ("RUN", Rectangle<float> ((float) (bRun.getX() + 14), (float) (bRun.getY()), (float) (36), (float) (bRun.getHeight())), Justification::centredLeft);
         Path tri;
         const float ax = bRun.getRight() - 24, ay = bRun.getCentreY();
         tri.addTriangle (ax, ay - 6, ax, ay + 6, ax + 9, ay);
@@ -492,7 +492,7 @@ void HarryGatorEditor::paint (Graphics& g)
     drawPanel (g, pPatterns, "PATTERN", cBlue);
     g.setFont (uiFont (10.5f, true));
     g.setColour (cFaint);
-    g.drawText ("MIDI C0-G0 = A-H", pPatterns.getX(), pPatterns.getY() + 9, pPatterns.getWidth() - 30, 14, Justification::centredRight);
+    g.drawText ("MIDI C0-G0 = A-H", Rectangle<float> ((float) (pPatterns.getX()), (float) (pPatterns.getY() + 9), (float) (pPatterns.getWidth() - 30), (float) (14)), Justification::centredRight);
     for (int i = 0; i < HarryGatorProcessor::NumPatterns; ++i)
     {
         const auto r = bPat[(size_t) i];
@@ -601,7 +601,7 @@ void HarryGatorEditor::paint (Graphics& g)
         {
             g.setColour (cDim);
             g.setFont (uiFont (10.5f, true));
-            g.drawText (String ((int) std::floor (i * stl + 0.001) + 1), r.getX() - 6, numY, r.getWidth() + 12, 12, Justification::centred);
+            g.drawText (String ((int) std::floor (i * stl + 0.001) + 1), Rectangle<float> ((float) (r.getX() - 6), (float) (numY), (float) (r.getWidth() + 12), (float) (12)), Justification::centred);
         }
 
         const auto rr = repRect (i);
@@ -622,8 +622,7 @@ void HarryGatorEditor::paint (Graphics& g)
 
     g.setFont (uiFont (10.5f, true));
     g.setColour (cFaint);
-    g.drawText ("CLICK = ON/OFF     DRAG UP/DOWN = LEVEL     RIGHT-CLICK OR BOTTOM ROW = REPEAT (STUTTER)     SHIFT = FINE     DOUBLE-CLICK SLIDER = RESET",
-                pSteps.getX() + 12, pSteps.getBottom() - 20, pSteps.getWidth() - 24, 14, Justification::centredLeft);
+    g.drawText ("CLICK = ON/OFF     DRAG UP/DOWN = LEVEL     RIGHT-CLICK OR BOTTOM ROW = REPEAT (STUTTER)     SHIFT = FINE     DOUBLE-CLICK SLIDER = RESET", Rectangle<float> ((float) (pSteps.getX() + 12), (float) (pSteps.getBottom() - 20), (float) (pSteps.getWidth() - 24), (float) (14)), Justification::centredLeft);
 
     if (midiMode)
     {
@@ -636,8 +635,7 @@ void HarryGatorEditor::paint (Graphics& g)
         g.setColour (cDim);
         g.setFont (uiFont (11.5f, true));
         g.drawText (invert ? "INVERT IS ON: HELD NOTES MUTE THE AUDIO   |   VELOCITY = DEPTH"
-                           : "VELOCITY = LEVEL   |   NOTES C0-G0 SWITCH PATTERNS   |   CLICK STEPS TO GO BACK TO THE GRID",
-                    area.withTrimmedTop (area.getHeight() / 2 + 6), Justification::centredTop);
+                           : "VELOCITY = LEVEL   |   NOTES C0-G0 SWITCH PATTERNS   |   CLICK STEPS TO GO BACK TO THE GRID", area.withTrimmedTop (area.getHeight() / 2 + 6), Justification::centredTop);
     }
 
     // ---- bottom panels ----

@@ -539,3 +539,6 @@ void HarryGatorProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::
     displayState = midiMode ? 3 : (hostPlaying ? 1 : (clock ? 2 : 0));
     midiHeld = heldNotes > 0;
 }
+
+//==============================================================================
+juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter() { return new HarryGatorProcessor(); }
